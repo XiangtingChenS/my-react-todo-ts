@@ -13,19 +13,22 @@ function App() {
         id: crypto.randomUUID(),
         name,
         email,
-        age
-      }
-      return [...prevUsers, newUsers]
+        age,
+      };
+      return [...prevUsers, newUsers];
     });
   };
 
+  const handleDeleteUser = (id: string) => {
+    setUsers((prevUsers) => prevUsers.filter((user) => user.id !== id));
+  };
   console.log(users);
 
   return (
     <div>
-      <AddUser />
+      <AddUser handleAddUser={handleAddUser} />
       <hr />
-      <UserList />
+      <UserList users={users} handleDeleteUser={handleDeleteUser} />
     </div>
   );
 }
